@@ -1,0 +1,147 @@
+/* ==========================================================================
+   ESTILOS GLOBAIS — Pousada Canto do Capri
+   Aqui ficam: reset básico, variáveis de cor/tipografia (paleta Bege & Verde-oliva)
+   e classes utilitárias reaproveitadas por vários componentes (ex: reveal de scroll).
+   ========================================================================== */
+
+/* --- Variáveis globais (paleta de cores, fontes, espaçamentos) --- */
+:root {
+  /* Tons neutros claros de bege/off-white (base do site) */
+  --cor-fundo: #fdfaf6;
+  --cor-fundo-alt: #f5ece1;
+  --cor-superficie: #ffffff;
+
+  /* Verde-oliva como cor de destaque (botões, links, ícones) */
+  --cor-destaque: #5f7a52;
+  --cor-destaque-escuro: #445c3a;
+  --cor-destaque-claro: #b9cca8;
+
+  /* Textos */
+  --cor-texto: #3d332b;
+  --cor-texto-suave: #6f6355;
+  --cor-texto-claro: #fdfaf6;
+
+  /* Suporte */
+  --cor-borda: #e6dccb;
+  --sombra-suave: 0 10px 30px rgba(61, 51, 43, 0.08);
+  --sombra-forte: 0 20px 40px rgba(61, 51, 43, 0.18);
+
+  --fonte-titulo: "Georgia", "Times New Roman", serif;
+  --fonte-corpo: "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --largura-maxima: 1180px;
+  --raio-borda: 14px;
+}
+
+/* --- Reset básico para consistência entre navegadores --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* permite o scroll suave usado pelos links do menu */
+}
+
+body {
+  font-family: var(--fonte-corpo);
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* --- Contêiner padrão para centralizar o conteúdo das seções --- */
+.container {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --- Espaçamento padrão de cada seção da landing page --- */
+.secao {
+  padding: 96px 0;
+}
+
+.secao-titulo {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.secao-titulo span {
+  display: inline-block;
+  color: var(--cor-destaque);
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.secao-titulo h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  color: var(--cor-texto);
+}
+
+.secao-titulo p {
+  max-width: 560px;
+  margin: 16px auto 0;
+  color: var(--cor-texto-suave);
+}
+
+/* --- Botão padrão reaproveitado em várias seções --- */
+.botao {
+  display: inline-block;
+  padding: 14px 32px;
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-claro);
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.botao:hover {
+  background-color: var(--cor-destaque-escuro);
+  transform: translateY(-2px);
+}
+
+/* --- Classes usadas pelo hook useScrollReveal (animação ao rolar a página) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visivel {
+  opacity: 1;
+  transform: translateY(0);
+}
