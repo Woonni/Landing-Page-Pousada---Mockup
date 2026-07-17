@@ -1,0 +1,102 @@
+.acomodacoes {
+  background-color: var(--cor-fundo-alt);
+}
+
+.acomodacoes__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 36px;
+}
+
+/* --- Card --- */
+.acomodacao-card {
+  background-color: var(--cor-superficie);
+  border-radius: var(--raio-borda);
+  overflow: hidden;
+  box-shadow: var(--sombra-suave);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.acomodacao-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-forte);
+}
+
+.acomodacao-card__imagem-wrapper {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.acomodacao-card__imagem-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.acomodacao-card:hover .acomodacao-card__imagem-wrapper img {
+  transform: scale(1.08);
+}
+
+/* Camada de comodidades que "sobe" por cima da imagem no hover */
+.acomodacao-card__hover {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(61, 51, 43, 0.15) 0%, rgba(61, 51, 43, 0.88) 100%);
+  color: var(--cor-texto-claro);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.acomodacao-card:hover .acomodacao-card__hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.acomodacao-card__hover h4 {
+  font-family: var(--fonte-corpo);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--cor-destaque-claro);
+  margin-bottom: 8px;
+}
+
+.acomodacao-card__hover li {
+  font-size: 0.9rem;
+  padding: 2px 0;
+}
+
+.acomodacao-card__info {
+  padding: 24px;
+}
+
+.acomodacao-card__cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.acomodacao-card__cabecalho h3 {
+  font-size: 1.25rem;
+}
+
+.acomodacao-card__preco {
+  color: var(--cor-destaque);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.acomodacao-card__info p {
+  color: var(--cor-texto-suave);
+  font-size: 0.92rem;
+}
